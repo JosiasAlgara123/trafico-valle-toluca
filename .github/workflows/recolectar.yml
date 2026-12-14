@@ -25,7 +25,7 @@ jobs:
 
       - name: Ejecutar script de trafico
         env:
-          TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+          HERE_API_KEY: ${{ secrets.HERE_API_KEY }}
         run: python recolector_toluca.py
 
       - name: Guardar cambios en el CSV
