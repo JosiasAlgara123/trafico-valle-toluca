@@ -64,7 +64,7 @@ def main():
     for nodo in NODOS_TOLUCA:
         url = (
             f"https://data.traffic.hereapi.com/v7/flow"
-            f"?in=circle:{nodo['lat']},{nodo['lon']};r=120"
+            f"?in=circle:{nodo['lat']},{nodo['lon']};r=200"
             f"&locationReferencing=shape&apiKey={HERE_API_KEY}"
         )
         try:
@@ -76,8 +76,8 @@ def main():
             if not resultados:
                 continue
 
-            # Tomar segmento principal y calcular longitud aproximada para tiempo de recorrido
-            seg = resultados[0]
+            # Elegir el segmento arterial principal (mayor freeFlow) dentro del radio
+            seg = max(resultados, key=lambda x: x.get("currentFlow", {}).get("freeFlow", 0))
             flujo = seg.get("currentFlow", {})
             long_m = seg.get("location", {}).get("length", 300)
 
